@@ -1,0 +1,21 @@
+name: Voltex Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */5 * * *'  # هر 5 ساعت یک بار به عنوان پشتیبان trigger می‌شود
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350  # کمی کمتر از 6 ساعت
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+      - name: Run Voltex Bot
+        env:
+          VOLTEX_BOT_TOKEN: ${{ secrets.VOLTEX_BOT_TOKEN }}
+        run: node bot.js
